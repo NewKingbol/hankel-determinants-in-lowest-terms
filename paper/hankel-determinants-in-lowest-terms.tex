@@ -1,0 +1,260 @@
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+
+\usepackage[inner=31mm,outer=31mm,top=28mm,bottom=27mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr,tikz}
+\usepackage[hidelinks,pdfauthor={New Kingbol},pdftitle={Hankel determinants of reciprocal arithmetic progressions in lowest terms}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[CE]{\small\textsc{New Kingbol}}
+\fancyhead[CO]{\small \textsc{Hankel determinants in lowest terms}}
+\fancyhead[LE,RO]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.4em}
+\setlength{\parskip}{1.5pt}
+\linespread{1.07}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\DeclareMathOperator*{\lcm}{lcm}
+\DeclareMathOperator{\num}{num}
+\DeclareMathOperator{\den}{den}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\vp}{v_\ell}
+\newcommand{\bin}[1]{\tbinom{#1}{2}}
+\newcommand{\head}[1]{\par\medskip\begin{center}\normalsize\bfseries #1\end{center}\nobreak}
+\newcommand{\brief}[2]{\begin{list}{}{\setlength{\leftmargin}{1.5em}\setlength{\rightmargin}{1.5em}}
+  \item\small\noindent\textbf{#1}\enspace #2\end{list}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries Hankel determinants of reciprocal\\[3pt]
+arithmetic progressions in lowest terms\par}
+\vspace{10pt}
+{\large\textsc{New Kingbol}\par}
+\end{center}
+\brief{Abstract.}{We determine the reduced numerator and denominator of the Hankel determinant of $(1/(b+an))_{n\ge0}$ for coprime positive integers $a,b$. The numerator is independent of $b$. This proves the two formulas proposed by Paul Barry in OEIS A122249 and A122251 and his conjecture for an arbitrary prime step. The denominator is a product of least common multiples over nested intervals. The same intervals determine the least common denominator of all minors of any given order.}
+
+\head{1. The numerator}
+For a sequence $(u_j)_{j\ge0}$ we index its Hankel transform by
+$h_n=\det(u_{i+j})_{0\le i,j\le n}$. In 2006 Barry \cite{B2,B3} proposed formulas for the reduced numerators of $h_n$ when $u_j=1/(2j+1)$ and $1/(3j+1)$. The comment in \cite{B3} gives a single conjecture for every prime step.
+
+Fix coprime positive integers $a,b$. For $m\ge1$ write
+\[
+ H_m=\left(\frac{1}{b+a(i+j)}\right)_{0\le i,j<m},\qquad
+ D_m=\det H_m .
+\]
+Thus $h_n=D_{n+1}$ for $u_j=1/(b+aj)$. Write $v_\ell$ for the valuation at a prime $\ell$. For a positive integer $u$ put
+\[
+ u_\parallel=\prod_{\ell\mid a}\ell^{v_\ell(u)},\qquad
+ u_\perp=u/u_\parallel .
+\]
+In particular, $u_\parallel=1$ when $a=1$. We write $\num$ and $\den$ for the positive numerator and denominator of a positive rational in lowest terms.
+
+\begin{thm}\label{num}
+For every $m\ge1$ the determinant $D_m$ is positive and
+\begin{equation}\label{numform}
+ \num D_m=a^{m(m-1)}\prod_{j=0}^{m-1}\bigl((j!)_\parallel\bigr)^2 .
+\end{equation}
+\end{thm}
+\begin{cor}[Barry's conjecture]\label{barry}
+For every prime $p$ and $n\ge0$,
+\begin{equation}\label{barryeq}
+ \num\det\left(\frac{1}{1+p(i+j)}\right)_{0\le i,j\le n}
+ =(p^2)^{\displaystyle\sum_{j=1}^n\sum_{h\ge0}\lfloor j/p^h\rfloor}.
+\end{equation}
+\end{cor}
+\noindent The bases $4$ and $9$ in \cite{B2} and \cite{B3} correspond to $p=2$ and $p=3$. The exponent is zero when $n=0$.
+
+\newpage
+\head{2. Cancellation in Cauchy's formula}
+Put $x_i=ai$ and $y_j=-b-aj$. The two sets of integers $X=\{x_i\}$ and $Y=\{y_j\}$ are disjoint. Cauchy's double alternant \cite[(2.7)]{K} gives
+\begin{equation}\label{cauchy}
+ D_m=\frac{\prod_{i<i'}(x_{i'}-x_i)\prod_{j<j'}(y_j-y_{j'})}
+ {\prod_{i,j}(x_i-y_j)}
+ =\frac{a^{m(m-1)}\prod_{j=0}^{m-1}(j!)^2}
+ {\prod_{i,j}(b+a(i+j))}.
+\end{equation}
+Indeed, for each $j$ the product of the differences $j-i$ over $0\le i<j$ is $j!$. Every factor in the last fraction is positive. The same identity with restricted products holds for any square submatrix.
+
+For a modulus $t$ and a residue $c\bmod t$, let $R_{t,c},S_{t,c}$ count respectively the elements of $X,Y$ in that class. Put
+\[
+ M_t=\sum_{c\bmod t}\min(R_{t,c},S_{t,c}).
+\]
+This is the largest number of disjoint pairs $(x,y)\in X\times Y$ with $x\equiv y\pmod t$.
+\begin{proof}[Proof of Theorem~\ref{num}]
+If $\ell\mid a$, every denominator $b+a(i+j)$ is prime to $\ell$. Hence
+\[
+ \vp(D_m)=m(m-1)\vp(a)+2\sum_{j=0}^{m-1}\vp(j!).
+\]
+Now suppose $\ell\nmid a$. Count a factor of $\ell$ in each difference in \eqref{cauchy} once for each $t=\ell^h$, $h\ge1$, dividing that difference. At level $t$, a class with $u$ rows and $v$ columns contributes
+\begin{equation}\label{cost}
+ \bin{u}+\bin{v}-uv=-\min(u,v)+\bin{|u-v|}.
+\end{equation}
+The first two terms on the left count pairs on the same side, and the last counts cross pairs. Each block of $t$ consecutive indices on either side runs through all residues, since $a$ is a unit modulo $t$. Thus $u,v$ each equal $\lfloor m/t\rfloor$ or $\lceil m/t\rceil$, so $|u-v|\le1$. Summing \eqref{cost} gives
+\begin{equation}\label{denval}
+ \vp(D_m)=-\sum_{h\ge1}M_{\ell^h}\le0\qquad(\ell\nmid a).
+\end{equation}
+The sum is finite because $x_i-y_j$ is positive and bounded. This accounts for every prime and proves \eqref{numform}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{barry}]
+Set $a=p,b=1,m=n+1$. Counting multiples of $p^h$ in $1,\ldots,j$ gives $v_p(j!)=\sum_{h\ge1}\lfloor j/p^h\rfloor$. The exponent of $p$ in \eqref{numform} is therefore
+\[
+ n(n+1)+2\sum_{j=1}^n v_p(j!)
+ =2\sum_{j=1}^n\left(j+\sum_{h\ge1}\left\lfloor j/p^h\right\rfloor\right).
+\]
+The term $j$ supplies $h=0$ in \eqref{barryeq}.
+\end{proof}
+\newpage
+\head{3. The denominator}
+For $1\le k\le m$ put
+\begin{equation}\label{qdef}
+ Q_k=\lcm_{k\le u\le2m-k}\bigl\{u_\perp,\ b+a(u-1)\bigr\}.
+\end{equation}
+Here the least common multiple includes both integers for each $u$ in the interval. In particular $Q_{k+1}\mid Q_k$, and every $Q_k$ is coprime to $a$.
+
+\begin{thm}\label{den}
+The reduced denominator of $D_m$ is $\prod_{k=1}^m Q_k$.
+\end{thm}
+\begin{proof}
+Fix $\ell\nmid a$ and $t=\ell^h$ with $h\ge1$. We prove
+\begin{equation}\label{window}
+ t\mid Q_k\quad\Longleftrightarrow\quad k\le M_t .
+\end{equation}
+Multiply both sets of residues by $a^{-1}$ modulo $t$. The first becomes the list $0,\ldots,m-1$. In reverse order the second is a translate of that list by the integer $s$ given by
+\[
+ 0\le s<t,\qquad s\equiv -a^{-1}b-(m-1)\pmod t.
+\]
+Write $m=qt+r$, $0\le r<t$. Each class occurs $q$ times on each side, with one extra occurrence on the respective cyclic intervals
+$I_0=[0,r)$ and $I_s=[s,s+r)$ modulo $t$. Intervals here contain integer points.
+\begin{center}
+\begin{tikzpicture}[x=1.02cm,y=0.82cm,font=\small]
+  \fill[black!11] (0,0.10) rectangle (2,1.34);
+  \fill[black!11] (4,0.10) rectangle (7,1.34);
+  \foreach \x/\lab in {0/0,2/{r+s-t},4/s,7/r,9/t}{
+    \draw[black!55,thin,densely dotted] (\x,0.05)--(\x,1.4);
+    \node[above] at (\x,1.37) {$\lab$};
+  }
+  \foreach \y/\lab in {1.07/0,.37/s}{
+    \node[left] at (-.24,\y) {$I_{\lab}$};
+    \draw[black!40,line width=.35pt] (0,\y)--(9,\y);
+  }
+  \foreach \u/\v/\y in {0/7/1.07,0/2/.37,4/9/.37}{
+    \draw[line width=1.25pt] (\u,\y)--(\v,\y);
+    \fill (\u,\y) circle (1.55pt);
+    \draw[fill=white] (\v,\y) circle (1.55pt);
+  }
+\end{tikzpicture}\\[-1pt]
+{\small \textsc{Figure 1.} The two pieces of $I_0\cap I_s$ when $s<r$ and $r+s>t$.}
+\end{center}
+The two parts of $I_s$ before and after reduction modulo $t$ give, with $z_+=\max(z,0)$,
+\begin{align*}
+ M_t&=qt+(r-s)_++(r+s-t)_+,\\
+ m-M_t&=\min(r,s)-(r+s-t)_+=\min(r,t-r,s,t-s).
+\end{align*}
+The distance from $m$ to $t\ZZ$ is $\min(r,t-r)$. Its distance to the class $m+s+t\ZZ$ is $\min(s,t-s)$. As $m+s\equiv1-a^{-1}b\pmod t$, the second class consists precisely of the integers $u$ such that $t\mid b+a(u-1)$. Consequently $k\le M_t$ if and only if the interval of radius $m-k$ about $m$ meets one of these classes. This is \eqref{window}, since $t\mid u$ is equivalent to $t\mid u_\perp$.
+
+By \eqref{denval} and \eqref{window},
+\[
+ \vp(\den D_m)=\sum_{h\ge1}M_{\ell^h}
+ =\sum_{k=1}^m\#\{h\ge1:\ell^h\mid Q_k\}
+ =\sum_{k=1}^m\vp(Q_k).
+\]
+Primes dividing $a$ occur on neither side.
+\end{proof}
+
+\newpage
+\head{4. Minors of fixed order}
+For $1\le k\le m$ let $\mathcal M_k$ be the set of absolute values of the $k$-rowed minors of $H_m$. These numbers are positive by the Cauchy formula. Set
+\[
+ P_j=\bigl(a^{j-1}((j-1)!)_\parallel\bigr)^2
+ \qquad(1\le j\le m).
+\]
+\begin{thm}\label{minors}
+For each $1\le k\le m$,
+\begin{equation}\label{divisors}
+ \gcd_{z\in\mathcal M_k}\num z=\prod_{j=1}^k P_j,\qquad
+ \lcm_{z\in\mathcal M_k}\den z=\prod_{j=1}^k Q_j .
+\end{equation}
+\end{thm}
+
+\begin{proof}
+Write $e_k(\ell)=\min_{z\in\mathcal M_k}\vp(z)$. Its positive part gives the valuation of the first quantity in \eqref{divisors}, and the positive part of $-e_k(\ell)$ gives that of the second.
+
+Suppose $\ell\mid a$. All cross differences are units at $\ell$. After extracting $a^{k(k-1)}$ from the two Vandermonde products, each remaining product is divisible by $\prod_{j=0}^{k-1}j!$. Indeed, for increasing indices $i_1,\ldots,i_k$,
+\[
+ \prod_{u<v}(i_v-i_u)=
+ \left(\prod_{j=0}^{k-1}j!\right)
+ \det\left[\binom{i_u}{j}\right]_{\substack{1\le u\le k\\0\le j<k}}.
+\]
+This follows by taking the leading coefficients of the binomial polynomials. The integer determinant is $1$ for $i_u=u-1$. Taking these indices on both sides proves $e_k(\ell)=\sum_{j=1}^k\vp(P_j)$.
+
+Suppose $\ell\nmid a$. For any $k$ rows and $k$ columns, let $u_c,v_c$ be their counts in class $c$ modulo $t=\ell^h$. Then
+\[
+ \sum_{c\bmod t}\min(u_c,v_c)
+ \le \min\left(\sum_c u_c,\sum_c\min(R_{t,c},S_{t,c})\right)
+ =\min(k,M_t).
+\]
+Thus \eqref{cost} bounds the contribution at this level from below by $-\min(k,M_t)$.
+
+To attain these bounds simultaneously, start at a power of $\ell$ exceeding every cross difference. Proceed downwards to modulus $1$. At each level, within each class, pair as many still unpaired elements of $X$ and $Y$ as possible. The remaining points of that class all lie on one side. No later operation can add a pair internal to the class.
+
+The resulting perfect matching therefore contains exactly $M_t$ pairs congruent modulo $t$ for every $t=\ell^h$. Order the pairs by decreasing $\vp(x-y)$, breaking ties arbitrarily, and take the endpoints of the first $k$ pairs. If $k\le M_t$, each class has equally many selected rows and columns. If $k>M_t$, all internal pairs are present, and at most one extra point can be selected in each class since $|R_{t,c}-S_{t,c}|\le1$. In both cases \eqref{cost} attains the bound. Thus \eqref{window} yields
+\[
+ e_k(\ell)=-\sum_{h\ge1}\min(k,M_{\ell^h})=-\sum_{j=1}^k\vp(Q_j).
+\]
+The minimizing minor may depend on $\ell$. This suffices for both assertions.
+\end{proof}
+
+\newpage
+\head{5. Integral equivalence}
+Theorem~\ref{minors} for $k=1$ shows that $Q_1$ is the least positive integer clearing all entries of $H_m$. We use this single scalar throughout the section.
+\begin{cor}\label{smith}
+There exist integer matrices $U,V$ of determinant $\pm1$ such that
+\begin{equation}\label{diag}
+ U H_m V=\diag\left(\frac{P_1}{Q_1},\ldots,\frac{P_m}{Q_m}\right).
+\end{equation}
+In particular, the Smith invariant factors of the integer matrix $Q_1 H_m$, in increasing divisibility order, are $Q_1P_k/Q_k$ for $1\le k\le m$.
+\end{cor}
+\begin{proof}
+Let $g_k$ be the positive gcd of the $k$-rowed minors of $Q_1 H_m$, with $g_0=1$. Taking the minimum of their valuations at each prime as in the proof of Theorem~\ref{minors} gives
+\[
+ \vp(g_k)=k\vp(Q_1)+e_k(\ell),\qquad
+ g_k=Q_1^k\prod_{j=1}^k\frac{P_j}{Q_j}.
+\]
+The determinantal divisor theorem \cite[Thm.~2.4]{St} identifies the $k$-th Smith factor with $g_k/g_{k-1}$. These factors form a divisibility chain since $P_k\mid P_{k+1}$ and $Q_{k+1}\mid Q_k$. Dividing the Smith identity by $Q_1$ gives \eqref{diag}.
+\end{proof}
+
+\begin{cor}\label{inverse}
+For coprime $a,b$ and $m\ge2$, $H_m^{-1}$ has integer entries if and only if $a=1$. For $a=b=1$ its Smith invariant factors in increasing divisibility order are
+\[
+ \lcm(m-j+1,\ldots,m+j-1),\qquad 1\le j\le m .
+\]
+\end{cor}
+\begin{proof}
+Inverting \eqref{diag} gives an integral equivalence between $H_m^{-1}$ and the diagonal with entries $Q_k/P_k$. Each $Q_k$ is coprime to $P_k$. When $a>1$, $P_2=a^2>1$, whereas for $a=1$ every $P_k$ is $1$. In the latter case the Smith factors are the $Q_k$ in reverse order. For $b=1$ the two entries in each brace in \eqref{qdef} coincide, which gives the stated intervals.
+\end{proof}
+\par\medskip
+{\small\noindent\textbf{AI assistance.} OpenAI Codex (model \texttt{gpt-6.3-astra}) assisted with the proofs, manuscript preparation, and Lean code. The accompanying Lean file verifies selected arithmetic lemmas from Sections 2--4.\par}
+\begin{thebibliography}{4}
+\small
+\setlength{\itemsep}{4pt}
+\bibitem{B2} P. Barry,
+\href{https://oeis.org/A122249}{A122249, \textit{Numerators of Hankel transform of $1/(2n+1)$}},
+The On-Line Encyclopedia of Integer Sequences, 27 August 2006.
+\bibitem{B3} P. Barry,
+\href{https://oeis.org/A122251}{A122251, \textit{Numerators of Hankel transform of $1/(3n+1)$ (conjecture)}},
+The On-Line Encyclopedia of Integer Sequences, 27 August 2006.
+\bibitem{K} C. Krattenthaler,
+\href{https://arxiv.org/abs/math/9902004}{Advanced determinant calculus},
+\textit{S\'em. Lothar. Combin.} \textbf{42} (1999), Art. B42q, 67 pp.
+\bibitem{St} R. P. Stanley,
+\href{https://doi.org/10.1016/j.jcta.2016.06.013}{Smith normal form in combinatorics},
+\textit{J. Combin. Theory Ser. A} \textbf{144} (2016), 476--495.
+\end{thebibliography}
+\end{document}

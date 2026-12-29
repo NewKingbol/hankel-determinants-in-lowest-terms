@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using these results."
+title: "Lean lemmas for Hankel determinants of reciprocal arithmetic progressions in lowest terms"
+authors:
+  - given-names: New
+    family-names: Kingbol
+repository-code: "https://github.com/NewKingbol/hankel-determinants-in-lowest-terms"
+preferred-citation:
+  type: unpublished
+  title: "Hankel determinants of reciprocal arithmetic progressions in lowest terms"
+  authors:
+    - given-names: New
+      family-names: Kingbol
+  year: 2026
+  notes: "Preprint"
+  url: "https://github.com/NewKingbol/hankel-determinants-in-lowest-terms/blob/main/paper/hankel-determinants-in-lowest-terms.pdf"
